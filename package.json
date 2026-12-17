@@ -1,0 +1,78 @@
+{
+  "name": "angel-mail",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "Open-source Gmail client for people who work with AI agents: agents draft, sort and propose over MCP, and you approve. Nothing is sent without you.",
+  "homepage": "https://github.com/PirateKing44/Angel-Mail#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PirateKing44/Angel-Mail.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PirateKing44/Angel-Mail/issues"
+  },
+  "keywords": [
+    "email",
+    "gmail",
+    "email-client",
+    "ai-agents",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "claude",
+    "claude-code",
+    "codex",
+    "self-hosted",
+    "nextjs",
+    "productivity"
+  ],
+  "type": "module",
+  "imports": {
+    "#config": "./angel.config.ts"
+  },
+  "scripts": {
+    "dev": "next dev -p 3400",
+    "build": "next build",
+    "start": "next start -p 3400",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --experimental-strip-types test/*.test.ts cli/*.test.mjs packages/*/*.test.mjs",
+    "typecheck:core": "tsc --noEmit -p tsconfig.core.json",
+    "build:core": "SM_CORE_ONLY=1 next build",
+    "docs:agents": "node --experimental-strip-types scripts/agent-docs/build.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "0.133.0",
+    "@electric-sql/pglite": "0.5.10",
+    "@neondatabase/serverless": "1.2.0",
+    "@sparticuz/chromium": "153.0.0",
+    "@vercel/blob": "2.8.2",
+    "aws4fetch": "1.0.20",
+    "dompurify": "3.5.0",
+    "jose": "6.2.12",
+    "next": "16.4.6",
+    "nodemailer": "10.3.1",
+    "pg": "8.23.1",
+    "puppeteer-core": "25.16.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@types/jsdom": "30.0.0",
+    "@types/node": "22.19.1",
+    "@types/nodemailer": "8.0.2",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "jsdom": "31.0.1",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "overrides": {
+    "@vercel/cli-config": {
+      "zod": "4.6.6"
+    }
+  }
+}

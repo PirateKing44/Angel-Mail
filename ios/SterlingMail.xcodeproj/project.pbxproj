@@ -1,0 +1,458 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		083A0B207F72F5E005883BA7 /* RecipientField.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7612BC21D90A2900778BC26 /* RecipientField.swift */; };
+		157FB743EC98C72C9EF40E92 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8247444AB838E0B1599E76E /* APIClient.swift */; };
+		26468BF3E9CF38D2F08D36C7 /* Uploads.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6A528B7628511F6586C8FC3 /* Uploads.swift */; };
+		2C18E362067B2539D85985BE /* SendLater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E008AA2EEFABE7A4E5933D2 /* SendLater.swift */; };
+		357204C293DF18BCEDB2A582 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 43C700D2A7FCE22637E863E0 /* Assets.xcassets */; };
+		3B24B43EE50A337D5555D32C /* EmailBody.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19343EBC22C08DEBC95FE532 /* EmailBody.swift */; };
+		48C00498A162C6FB0EB824B5 /* RichText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77F973951CA59ADF6B1CD3F8 /* RichText.swift */; };
+		4E2C5E15CEA0B2B0F2767831 /* MailStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C97B2E9648EF0BCCC8F219EA /* MailStore.swift */; };
+		4FBF8C1E5458B61484121961 /* Sheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80DAED8CE912950C5B445BF9 /* Sheets.swift */; };
+		547304CE2057B7C532A571F9 /* MeetingSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 256C27CC075EB85FD017792A /* MeetingSheet.swift */; };
+		6774F67EBB331915B93D425C /* ThreadScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47B73A40CB93BFF5299BD099 /* ThreadScreen.swift */; };
+		6CB9250019C6BDDF229EDE9A /* SterlingMailApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C90E82718268E7494A276074 /* SterlingMailApp.swift */; };
+		6D2A8D06188E976711241E83 /* Support.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDA4BCE8BA4DF13BF1B2802B /* Support.swift */; };
+		7AC96269F1BFC6B275522DC7 /* InviteCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51C988FC4062483A620883EC /* InviteCard.swift */; };
+		812DB6CF160EAAE5FE0EA913 /* ComposeDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E17FEC9F381E9A0C3FC855 /* ComposeDraft.swift */; };
+		82F1D9EA3D2E09238F1CD0E6 /* SwipeToAct.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E182068FCFB384E27A6F1D2 /* SwipeToAct.swift */; };
+		836E97C2E9D8FEE7F539551E /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B18661BE1141A14FEC13FDD4 /* Models.swift */; };
+		85C2026AB3AA63DAA4403577 /* InboxScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A10D37671630DA698C80800 /* InboxScreen.swift */; };
+		8A49A8E167CC9BC4F3061C26 /* ComposerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FE2E6033B0156DC5DA4EB21 /* ComposerView.swift */; };
+		99879B751515ECC840F560CD /* ComposerFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 546E1426DA537DD5BDAB3D8D /* ComposerFiles.swift */; };
+		CAF271980B937FD43AE643CE /* BusyBuddy.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0740A5F1705D98CE3655C2 /* BusyBuddy.swift */; };
+		D168638922F7025855278AC0 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100B31A131DB97A7243B9E75 /* AppModel.swift */; };
+		E11F2CC648E876CC675B388E /* ServerChoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BA5EF39ECE2F54BB7359405 /* ServerChoice.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		05E17FEC9F381E9A0C3FC855 /* ComposeDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposeDraft.swift; sourceTree = "<group>"; };
+		100B31A131DB97A7243B9E75 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		19343EBC22C08DEBC95FE532 /* EmailBody.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmailBody.swift; sourceTree = "<group>"; };
+		1BA5EF39ECE2F54BB7359405 /* ServerChoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerChoice.swift; sourceTree = "<group>"; };
+		1E008AA2EEFABE7A4E5933D2 /* SendLater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SendLater.swift; sourceTree = "<group>"; };
+		1E182068FCFB384E27A6F1D2 /* SwipeToAct.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwipeToAct.swift; sourceTree = "<group>"; };
+		256C27CC075EB85FD017792A /* MeetingSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingSheet.swift; sourceTree = "<group>"; };
+		2B830FA0E362468525FEDA52 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		43C700D2A7FCE22637E863E0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		47B73A40CB93BFF5299BD099 /* ThreadScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadScreen.swift; sourceTree = "<group>"; };
+		51C988FC4062483A620883EC /* InviteCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InviteCard.swift; sourceTree = "<group>"; };
+		546E1426DA537DD5BDAB3D8D /* ComposerFiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposerFiles.swift; sourceTree = "<group>"; };
+		5A10D37671630DA698C80800 /* InboxScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InboxScreen.swift; sourceTree = "<group>"; };
+		77F973951CA59ADF6B1CD3F8 /* RichText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RichText.swift; sourceTree = "<group>"; };
+		80DAED8CE912950C5B445BF9 /* Sheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sheets.swift; sourceTree = "<group>"; };
+		8D31A7B4E3368E798AB7824F /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
+		9FE2E6033B0156DC5DA4EB21 /* ComposerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposerView.swift; sourceTree = "<group>"; };
+		AB0740A5F1705D98CE3655C2 /* BusyBuddy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BusyBuddy.swift; sourceTree = "<group>"; };
+		B18661BE1141A14FEC13FDD4 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		C90E82718268E7494A276074 /* SterlingMailApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SterlingMailApp.swift; sourceTree = "<group>"; };
+		C912E3AB1111084083EDB13B /* SterlingMail.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SterlingMail.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C97B2E9648EF0BCCC8F219EA /* MailStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MailStore.swift; sourceTree = "<group>"; };
+		D6A528B7628511F6586C8FC3 /* Uploads.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Uploads.swift; sourceTree = "<group>"; };
+		E8247444AB838E0B1599E76E /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		EDA4BCE8BA4DF13BF1B2802B /* Support.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Support.swift; sourceTree = "<group>"; };
+		F7612BC21D90A2900778BC26 /* RecipientField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipientField.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0F13F4AECCB5C82037EC2FBE /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				8D31A7B4E3368E798AB7824F /* App.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		571582A6D79E4C796C9B925B = {
+			isa = PBXGroup;
+			children = (
+				0F13F4AECCB5C82037EC2FBE /* Config */,
+				9047878AFBFBF26F4D68244E /* SterlingMail */,
+				98F4F49AFBAF6B0B74707E18 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		598A93937917B2DED94ED918 /* Composer */ = {
+			isa = PBXGroup;
+			children = (
+				05E17FEC9F381E9A0C3FC855 /* ComposeDraft.swift */,
+				546E1426DA537DD5BDAB3D8D /* ComposerFiles.swift */,
+				9FE2E6033B0156DC5DA4EB21 /* ComposerView.swift */,
+				F7612BC21D90A2900778BC26 /* RecipientField.swift */,
+				77F973951CA59ADF6B1CD3F8 /* RichText.swift */,
+				1E008AA2EEFABE7A4E5933D2 /* SendLater.swift */,
+			);
+			path = Composer;
+			sourceTree = "<group>";
+		};
+		8CAA8F48FE845D0415D9AC53 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				EDA4BCE8BA4DF13BF1B2802B /* Support.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		9047878AFBFBF26F4D68244E /* SterlingMail */ = {
+			isa = PBXGroup;
+			children = (
+				43C700D2A7FCE22637E863E0 /* Assets.xcassets */,
+				2B830FA0E362468525FEDA52 /* Info.plist */,
+				C90E82718268E7494A276074 /* SterlingMailApp.swift */,
+				F88E6978B9FFED43BF765FF5 /* API */,
+				598A93937917B2DED94ED918 /* Composer */,
+				8CAA8F48FE845D0415D9AC53 /* Support */,
+				B1192CD445E680F5977518DD /* Views */,
+			);
+			path = SterlingMail;
+			sourceTree = "<group>";
+		};
+		98F4F49AFBAF6B0B74707E18 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C912E3AB1111084083EDB13B /* SterlingMail.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B1192CD445E680F5977518DD /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				AB0740A5F1705D98CE3655C2 /* BusyBuddy.swift */,
+				19343EBC22C08DEBC95FE532 /* EmailBody.swift */,
+				5A10D37671630DA698C80800 /* InboxScreen.swift */,
+				51C988FC4062483A620883EC /* InviteCard.swift */,
+				256C27CC075EB85FD017792A /* MeetingSheet.swift */,
+				80DAED8CE912950C5B445BF9 /* Sheets.swift */,
+				1E182068FCFB384E27A6F1D2 /* SwipeToAct.swift */,
+				47B73A40CB93BFF5299BD099 /* ThreadScreen.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		F88E6978B9FFED43BF765FF5 /* API */ = {
+			isa = PBXGroup;
+			children = (
+				E8247444AB838E0B1599E76E /* APIClient.swift */,
+				100B31A131DB97A7243B9E75 /* AppModel.swift */,
+				C97B2E9648EF0BCCC8F219EA /* MailStore.swift */,
+				B18661BE1141A14FEC13FDD4 /* Models.swift */,
+				1BA5EF39ECE2F54BB7359405 /* ServerChoice.swift */,
+				D6A528B7628511F6586C8FC3 /* Uploads.swift */,
+			);
+			path = API;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2D8F6AFAEF4CB1811F566AA7 /* SterlingMail */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AD38C4BB7D98153AA18E3B7C /* Build configuration list for PBXNativeTarget "SterlingMail" */;
+			buildPhases = (
+				0B89C7A520D2E0C5960EAEBA /* Check swipes */,
+				83DE9801331290B38CC753C5 /* Sources */,
+				E3B727BF90D1E183A3120FF9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SterlingMail;
+			packageProductDependencies = (
+			);
+			productName = SterlingMail;
+			productReference = C912E3AB1111084083EDB13B /* SterlingMail.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CA06BD787FF2533AC6BC8FE6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					2D8F6AFAEF4CB1811F566AA7 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = DCD7F4E135C6983DC6F7F45E /* Build configuration list for PBXProject "SterlingMail" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 571582A6D79E4C796C9B925B;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 98F4F49AFBAF6B0B74707E18 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2D8F6AFAEF4CB1811F566AA7 /* SterlingMail */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E3B727BF90D1E183A3120FF9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				357204C293DF18BCEDB2A582 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		0B89C7A520D2E0C5960EAEBA /* Check swipes */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Check swipes";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "bash \"$SRCROOT/scripts/check-swipes.sh\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		83DE9801331290B38CC753C5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				157FB743EC98C72C9EF40E92 /* APIClient.swift in Sources */,
+				D168638922F7025855278AC0 /* AppModel.swift in Sources */,
+				CAF271980B937FD43AE643CE /* BusyBuddy.swift in Sources */,
+				812DB6CF160EAAE5FE0EA913 /* ComposeDraft.swift in Sources */,
+				99879B751515ECC840F560CD /* ComposerFiles.swift in Sources */,
+				8A49A8E167CC9BC4F3061C26 /* ComposerView.swift in Sources */,
+				3B24B43EE50A337D5555D32C /* EmailBody.swift in Sources */,
+				85C2026AB3AA63DAA4403577 /* InboxScreen.swift in Sources */,
+				7AC96269F1BFC6B275522DC7 /* InviteCard.swift in Sources */,
+				4E2C5E15CEA0B2B0F2767831 /* MailStore.swift in Sources */,
+				547304CE2057B7C532A571F9 /* MeetingSheet.swift in Sources */,
+				836E97C2E9D8FEE7F539551E /* Models.swift in Sources */,
+				083A0B207F72F5E005883BA7 /* RecipientField.swift in Sources */,
+				48C00498A162C6FB0EB824B5 /* RichText.swift in Sources */,
+				2C18E362067B2539D85985BE /* SendLater.swift in Sources */,
+				E11F2CC648E876CC675B388E /* ServerChoice.swift in Sources */,
+				4FBF8C1E5458B61484121961 /* Sheets.swift in Sources */,
+				6CB9250019C6BDDF229EDE9A /* SterlingMailApp.swift in Sources */,
+				6D2A8D06188E976711241E83 /* Support.swift in Sources */,
+				82F1D9EA3D2E09238F1CD0E6 /* SwipeToAct.swift in Sources */,
+				6774F67EBB331915B93D425C /* ThreadScreen.swift in Sources */,
+				26468BF3E9CF38D2F08D36C7 /* Uploads.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		9DDE506ED6848A59809C9F2F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 19;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 2.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		CB6566B56F7929E602061AAC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 19;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 2.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		EDC86A3E005E95DBB2336083 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 8D31A7B4E3368E798AB7824F /* App.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = SterlingMail/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_NAME = "Sterling Mail";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		F53673E3D32CA5FB0D91E39E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 8D31A7B4E3368E798AB7824F /* App.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = SterlingMail/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_NAME = "Sterling Mail";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AD38C4BB7D98153AA18E3B7C /* Build configuration list for PBXNativeTarget "SterlingMail" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F53673E3D32CA5FB0D91E39E /* Debug */,
+				EDC86A3E005E95DBB2336083 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DCD7F4E135C6983DC6F7F45E /* Build configuration list for PBXProject "SterlingMail" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9DDE506ED6848A59809C9F2F /* Debug */,
+				CB6566B56F7929E602061AAC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = CA06BD787FF2533AC6BC8FE6 /* Project object */;
+}

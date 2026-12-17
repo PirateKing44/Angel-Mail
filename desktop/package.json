@@ -1,0 +1,23 @@
+{
+  "name": "sterling-mail-desktop",
+  "version": "0.2.2",
+  "private": true,
+  "description": "Mac app for Angel Mail",
+  "license": "AGPL-3.0-only",
+  "main": "main.mjs",
+  "type": "module",
+  "scripts": {
+    "prestart": "cp ../cli/claude-code.mjs ./claude-code.mjs",
+    "start": "electron .",
+    "package": "node release.mjs",
+    "publish-update": "node publish.mjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "@vercel/blob": "2.9.0",
+    "electron": "44.13.2"
+  },
+  "overrides": {
+    "@vercel/cli-config": "0.3.6"
+  }
+}

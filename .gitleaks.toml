@@ -1,0 +1,13 @@
+# gitleaks (CI's secrets job, OSS Appendix B): the default rules, minus made-up values in tests
+# that look like keys. Add a value here only when it is plainly fake; never a path or a whole rule.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Made-up values in tests"
+regexTarget = "match"
+regexes = [
+  '''the-purchase-price-is-4\.2-million''', # test/stored.test.ts: sample mail text
+  '''0123456789abcdef0123456789abcdef''',    # test/gmailpush.test.ts (branch m4.4-gmail-push): sample token
+  '''AKIAABCDEFGHIJKLMNOP''',                 # test/export.test.ts: the export check's own scanner test (the alphabet)
+]

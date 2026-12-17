@@ -1,0 +1,26 @@
+# Angel Mail
+
+> Angel Mail is an open-source Gmail client for people who work with AI agents. Agents (Claude Code, Codex, Claude, ChatGPT, Cursor, Gemini CLI, Grok, Hermes and any MCP client) read, search and sort the inbox, draft replies in the owner's voice and propose inbox work over MCP, and the owner approves it in one place. Nothing is ever sent without the owner. It is a keyboard-first web app (Next.js, Postgres) with a Mac app and an iPhone app; run it yourself on Vercel, Docker or your own computer, or use the hosted service.
+
+Source: https://github.com/PirateKing44/Angel-Mail (licence in LICENSE). Hosted service: https://angelmail.io. Docs for agents: https://angelmail.io/docs (the same pages are in docs/agents/ in this repository; https://angelmail.io/llms.txt indexes them).
+
+## Run it or work on it
+
+- [README](https://github.com/PirateKing44/Angel-Mail/blob/main/README.md): features, keyboard shortcuts, configuration
+- [Run it yourself](https://github.com/PirateKing44/Angel-Mail#run-it-yourself): `npx create-angel-mail`, Docker Compose, or the Deploy with Vercel button
+- [AGENTS.md](https://github.com/PirateKing44/Angel-Mail/blob/main/AGENTS.md): rules and code layout for coding agents working on this repository
+- [CONTRIBUTING.md](https://github.com/PirateKing44/Angel-Mail/blob/main/CONTRIBUTING.md): run, test and send a pull request
+
+## Connect an agent to a mailbox
+
+- [Quickstart](https://github.com/PirateKing44/Angel-Mail/blob/main/docs/agents/quickstart.md): connect an agent and run a first workflow
+- [Connect your agent](https://github.com/PirateKing44/Angel-Mail/blob/main/docs/agents/connect.md): setup for each agent app; the MCP endpoint is `/mcp` on your server (`https://app.angelmail.io/mcp` on the hosted service)
+- [Workflows](https://github.com/PirateKing44/Angel-Mail/blob/main/docs/agents/workflows.md): the named workflows (MCP prompts): sort the inbox, draft replies, follow up, clean up subscriptions
+- [Tool reference](https://github.com/PirateKing44/Angel-Mail/blob/main/docs/agents/tools.md): every MCP tool with its parameters
+- [Safety and permissions](https://github.com/PirateKing44/Angel-Mail/blob/main/docs/agents/safety.md): why nothing is sent without the owner, what each token may do
+- [Plugins](https://github.com/PirateKing44/angel-mail-plugins): one plugin for Claude, ChatGPT and Codex, Cursor and Grok Bot
+
+## Optional
+
+- [Security policy](https://github.com/PirateKing44/Angel-Mail/blob/main/SECURITY.md)
+- [Trademarks](https://github.com/PirateKing44/Angel-Mail/blob/main/TRADEMARKS.md): the name and logo are not covered by the code's licence

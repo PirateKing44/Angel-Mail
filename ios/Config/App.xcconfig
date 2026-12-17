@@ -1,0 +1,13 @@
+// Build settings for every copy of the iPhone app (project.yml reads this file). Your own values go
+// in ios/Local.xcconfig: copy Local.example.xcconfig, which says what each one is. Local.xcconfig
+// is git-ignored, so your Apple team and bundle id never land in the repository.
+
+// Your Apple team id (Xcode → Settings → Accounts). Empty is fine for the simulator.
+DEVELOPMENT_TEAM =
+// Must be unique to your team: an id like com.yourname.angelmail.
+PRODUCT_BUNDLE_IDENTIFIER = com.example.angelmail
+// The server the app opens. `//` starts a comment in these files, so the address is written
+// with $() between the slashes. The default is the local demo server.
+SM_SERVER_URL = http:/$()/localhost:3400
+
+#include? "../Local.xcconfig"

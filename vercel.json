@@ -1,0 +1,14 @@
+{
+  "crons": [
+    { "path": "/api/cron/reminders", "schedule": "0 12 * * *" },
+    { "path": "/api/cron/unsubscribes", "schedule": "30 12 * * *" },
+    { "path": "/api/cron/autotriage", "schedule": "0 11 * * *" },
+    { "path": "/api/cron/autotriage?slot=midday", "schedule": "0 17 * * *" },
+    { "path": "/api/cron/autotriage?slot=evening", "schedule": "0 23 * * *" },
+    { "path": "/api/cron/gmailpush", "schedule": "15 13 * * *" },
+    { "path": "/api/cron/voice", "schedule": "0 13 * * *" },
+    { "path": "/api/cron/ops", "schedule": "30 14 * * *" },
+    { "path": "/api/cron/sendlater", "schedule": "*/5 * * * *" },
+    { "path": "/api/cron/retention", "schedule": "45 13 * * *" }
+  ]
+}

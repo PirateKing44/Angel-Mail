@@ -1,0 +1,39 @@
+{
+  "name": "angel-mail-cli",
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only",
+  "description": "Angel Mail from the shell. Drafts wait in Agent drafts until the owner sends them.",
+  "type": "module",
+  "bin": {
+    "angel": "./angel.mjs"
+  },
+  "files": [
+    "angel.mjs",
+    "sterling.mjs",
+    "worker.mjs",
+    "claude-code.mjs",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PirateKing44/Angel-Mail.git",
+    "directory": "cli"
+  },
+  "homepage": "https://angelmail.io/docs/cli",
+  "bugs": "https://github.com/PirateKing44/Angel-Mail/issues",
+  "keywords": [
+    "angel-mail",
+    "angelmail",
+    "email",
+    "cli",
+    "mcp",
+    "gmail",
+    "ai-agents"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

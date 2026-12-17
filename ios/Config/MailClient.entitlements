@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Lets iOS list the app under Settings → Apps → Default Apps → Email (roadmap UI.12). Apple grants
+     it per team on request; switch it on with CODE_SIGN_ENTITLEMENTS in ios/Local.xcconfig. -->
+<plist version="1.0">
+<dict>
+	<key>com.apple.developer.mail-client</key>
+	<true/>
+</dict>
+</plist>

@@ -1,0 +1,72 @@
+# Angel Mail on any machine with Docker: docs/REFERENCE.md "Run it yourself", path 3.
+#
+#   npx create-angel-mail my-mail --docker    # or: cp .env.example .env and fill it in
+#   cd my-mail && docker compose up -d --build
+#   open http://localhost:3400/setup
+#
+# Three services: Postgres, the app, and the runner (the same image with SM_RUNNER=on, so reminders,
+# unsubscribe retries and auto triage run on time; each run is claimed in the database, so the two
+# never run one twice). Both app containers share the /data volume, where composer uploads wait.
+# Settings and secrets come from .env next to this file; none is baked into the image.
+
+x-app: &app
+  build:
+    context: .
+    args:
+      SM_BUILD_SHA: ${SM_BUILD_SHA:-}
+  image: angel-mail:local
+  restart: unless-stopped
+  env_file:
+    - path: .env
+      required: false
+  volumes:
+    - uploads:/data
+  depends_on:
+    postgres:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3400/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+    interval: 30s
+    timeout: 5s
+    start_period: 30s
+    retries: 3
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: angel
+      POSTGRES_DB: angel
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env (npx create-angel-mail --docker writes one)}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U angel -d angel"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    <<: *app
+    ports:
+      # Only this machine reaches it; put a proxy with https in front (and SM_TRUSTED_PROXY_HOPS=1 in .env).
+      # BIND=0.0.0.0 in .env opens it to the network.
+      - "${BIND:-127.0.0.1}:${PORT:-3400}:3400"
+    environment:
+      DATABASE_URL: postgres://angel:${POSTGRES_PASSWORD}@postgres:5432/angel
+      # Inside the container it always listens on 3400; PORT in .env picks the port on this machine.
+      PORT: "3400"
+      # The runner below does the scheduled tasks.
+      SM_RUNNER: "off"
+
+  runner:
+    <<: *app
+    environment:
+      DATABASE_URL: postgres://angel:${POSTGRES_PASSWORD}@postgres:5432/angel
+      PORT: "3400"
+      SM_RUNNER: "on"
+
+volumes:
+  postgres:
+  uploads:

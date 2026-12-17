@@ -1,0 +1,16 @@
+// Copy to Local.xcconfig (git-ignored) and fill in your own values; Config/App.xcconfig has the defaults.
+// Xcode reads them on the next build; no need to run `xcodegen generate` again.
+
+// Your Apple team id, 10 letters and digits: Xcode → Settings → Accounts → your team, or
+// developer.apple.com → Membership details. Leave it empty to build for the simulator only.
+DEVELOPMENT_TEAM =
+// A bundle id your team owns, e.g. com.yourname.angelmail.
+PRODUCT_BUNDLE_IDENTIFIER = com.yourname.angelmail
+// Your server's address, with $() between the two slashes (`//` would start a comment). Empty
+// (`SM_SERVER_URL =`) builds the app that asks on its first screen: Angel Mail or your own server.
+SM_SERVER_URL = https:/$()/mail.example.com
+
+// Default email app (roadmap UI.12): only once Apple has granted your team the Default Email App
+// entitlement (com.apple.developer.mail-client) for this bundle id. Without the grant the build
+// can't be signed, so leave it commented out until then. ios/README.md says how to ask.
+// CODE_SIGN_ENTITLEMENTS = Config/MailClient.entitlements

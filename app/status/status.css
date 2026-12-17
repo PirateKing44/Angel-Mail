@@ -1,0 +1,96 @@
+/* The public status page (app/status, components/StatusPage.tsx), on top of globals.css. */
+.status {
+  height: 100%;
+  overflow-y: auto;
+  background: var(--bg);
+}
+.status-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 16px 64px;
+}
+.status-inner h1 {
+  margin: 0 0 14px;
+  font-size: 22px;
+}
+.status-overall {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.status-overall.ok {
+  color: var(--accent);
+}
+.status-overall.warn {
+  color: #a15c00;
+}
+.status-overall.down {
+  color: #b42318;
+}
+.status-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.status-lines li {
+  display: grid;
+  grid-template-columns: 12px minmax(80px, auto) 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  font-size: 14px;
+}
+.status-lines li + li {
+  border-top: 1px solid var(--line);
+}
+.status-part {
+  font-weight: 500;
+}
+.status-note {
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.status-dot.warn {
+  background: #d98a00;
+}
+.status-dot.down {
+  background: #d92d20;
+}
+.status-state {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.status-state.ok {
+  color: var(--accent);
+}
+.status-state.warn {
+  color: #a15c00;
+}
+.status-state.down {
+  color: #b42318;
+}
+.status-foot {
+  margin-top: 14px;
+  font-size: 12.5px;
+}
+@media (max-width: 520px) {
+  .status-lines li {
+    grid-template-columns: 12px 1fr auto;
+  }
+  .status-note {
+    grid-column: 2 / 4;
+  }
+}

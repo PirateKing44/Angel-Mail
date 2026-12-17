@@ -1,0 +1,20 @@
+# What the image build never needs (Dockerfile). Secrets stay out: env comes at run time.
+.git
+.next
+node_modules
+_local
+ops
+research
+.vercel
+.claude
+.env
+.env.*
+!.env.example
+desktop
+ios
+installer
+docs
+packages
+*.tsbuildinfo
+Dockerfile
+docker-compose.yml

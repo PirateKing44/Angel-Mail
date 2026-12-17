@@ -1,0 +1,23 @@
+desktop
+test
+# Only the repo's own docs/ folder: cloud/site/docs is angelmail.io/docs (the site project builds from this repo too).
+/docs
+.claude
+.env
+.env.*
+*.md
+# The site's Markdown copies of the agent docs are pages it serves (angelmail.io/docs/<page>.md).
+!cloud/site/docs/*.md
+!cloud/site/agent.md
+!cloud/site/claude.md
+!cloud/site/chatgpt.md
+!cloud/site/cursor.md
+!cloud/site/openclaw.md
+!cloud/site/grok-bot.md
+installer
+ios
+# Self-hosting files (Docker, create-angel-mail): not part of the Vercel build.
+Dockerfile
+docker-compose.yml
+.dockerignore
+packages

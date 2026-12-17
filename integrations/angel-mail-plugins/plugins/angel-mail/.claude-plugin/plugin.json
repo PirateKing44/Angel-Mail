@@ -1,0 +1,22 @@
+{
+  "name": "angel-mail",
+  "displayName": "Angel Mail",
+  "version": "1.0.3",
+  "description": "Your Angel Mail inbox in your AI assistant: read, search and triage your email, and draft replies that wait in Angel Mail for you to review and send.",
+  "icon": "assets/icon.png",
+  "author": {
+    "name": "Angel Mail",
+    "url": "https://angelmail.io"
+  },
+  "homepage": "https://angelmail.io",
+  "repository": "https://github.com/PirateKing44/angel-mail-plugins",
+  "license": "MIT",
+  "keywords": [
+    "email",
+    "gmail",
+    "drafts",
+    "inbox",
+    "triage"
+  ],
+  "privacyPolicyUrl": "https://angelmail.io/privacy"
+}

@@ -1,0 +1,27 @@
+node_modules
+.next
+.env
+.env.local
+.vercel
+desktop/node_modules
+desktop/out
+# A copy of cli/claude-code.mjs made by desktop's npm start / package.
+desktop/claude-code.mjs
+*.tsbuildinfo
+next-env.d.ts
+installer
+xcuserdata/
+ios/build/
+.neon
+# Per-Mac data, worktrees and scratch (AGENTS.md rule 5); synced task notes.
+/_local/
+/ops/
+/research/
+# Each person's own server address and Apple team (desktop/README.md, ios/README.md).
+desktop/url.txt
+ios/Local.xcconfig
+# The Mac app's update feed (desktop/README.md "Updates"; publish.mjs writes it).
+desktop/update-url.txt
+
+# The angel command's server for this clone (cli/README.md).
+cli/url.txt

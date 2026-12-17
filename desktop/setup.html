@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Connect</title>
+<style>
+  :root { color-scheme: light dark; --bg: #FDFBF7; --ink: #1f2a24; --muted: #6b7570; --line: #d9d4ca; --accent: #2f5d46; --bad: #a33a2b; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1b1e1c; --ink: #ecebe6; --muted: #a2a8a4; --line: #3a3f3c; --accent: #7fb79a; --bad: #e08b7d; } }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+  body { -webkit-app-region: drag; display: flex; align-items: center; justify-content: center; }
+  main { -webkit-app-region: no-drag; width: 360px; padding: 24px; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  p { margin: 0 0 16px; color: var(--muted); }
+  input { box-sizing: border-box; width: 100%; padding: 9px 11px; font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 8px; outline: none; }
+  input:focus { border-color: var(--accent); }
+  .row { display: flex; gap: 8px; margin-top: 12px; justify-content: flex-end; }
+  button { font: inherit; padding: 7px 16px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); cursor: default; }
+  button:disabled { opacity: .55; }
+  .msg { min-height: 20px; margin-top: 10px; font-size: 13px; color: var(--bad); }
+  button.big { width: 100%; padding: 10px 16px; font-size: 15px; font-weight: 600; }
+  button.quiet { background: transparent; color: var(--accent); }
+  .or { display: flex; align-items: center; gap: 10px; margin: 8px 0 14px; color: var(--muted); font-size: 12.5px; }
+  .or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Welcome</h1>
+  <div id="hosted" hidden>
+    <p>Use the hosted service, or a server of your own.</p>
+    <button id="useHosted" type="button" class="big">Use Angel Mail</button>
+    <div id="hostedMsg" class="msg" role="status"></div>
+    <div class="or"><span>or your own server</span></div>
+  </div>
+  <p id="ownLine">Enter the address of the server you sign in to on the web, for example <b>mail.example.com</b>.</p>
+  <form id="form">
+    <input id="address" type="text" autocomplete="url" spellcheck="false" placeholder="mail.example.com">
+    <div id="msg" class="msg" role="status"></div>
+    <div class="row"><button id="go" type="submit" class="quiet">Connect</button></div>
+  </form>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  let hosted = null;
+  let appName = "Angel Mail";
+  const busy = (on, which) => {
+    $("go").disabled = $("useHosted").disabled = on;
+    $("go").textContent = on && which === "own" ? "Connecting…" : "Connect";
+    $("useHosted").textContent = on && which === "hosted" ? "Connecting…" : `Use ${appName}`;
+  };
+  async function connect(address, msg, which) {
+    busy(true, which);
+    $("msg").textContent = $("hostedMsg").textContent = "";
+    const r = await window.serverSetup.connect(address).catch(() => ({ ok: false, error: "Something went wrong. Try again." }));
+    if (!r.ok) {
+      $(msg).textContent = r.error;
+      busy(false);
+    }
+  }
+  window.serverSetup.info().then(({ name, current, hosted: h }) => {
+    appName = name || appName;
+    document.title = appName;
+    $("title").textContent = `Welcome to ${appName}`;
+    hosted = h || null;
+    if (hosted) {
+      $("hosted").hidden = false;
+      $("useHosted").textContent = `Use ${appName}`;
+      $("ownLine").hidden = true;
+      $("useHosted").focus();
+    } else {
+      $("go").classList.remove("quiet");
+      $("address").focus();
+    }
+    if (current && current !== hosted) $("address").value = current;
+  });
+  $("useHosted").addEventListener("click", () => hosted && connect(hosted, "hostedMsg", "hosted"));
+  $("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    connect($("address").value, "msg", "own");
+  });
+</script>
+</body>
+</html>

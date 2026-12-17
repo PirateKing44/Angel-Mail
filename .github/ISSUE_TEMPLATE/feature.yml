@@ -1,0 +1,29 @@
+name: Feature request
+description: Something you'd like it to do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you're trying to do
+      description: The problem or the moment in your day this is about, before any solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+      description: How you picture it working. Keyboard shortcuts, agents and the iPhone app are all fair game.
+  - type: textarea
+    id: today
+    attributes:
+      label: What you do today instead
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Fits the ground rules
+      options:
+        - label: It doesn't need an agent or the app to send email without the owner's approval.
+          required: true
+        - label: It isn't copied from another product's code, names, copy or assets.
+          required: true

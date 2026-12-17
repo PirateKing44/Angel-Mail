@@ -1,0 +1,35 @@
+{
+  "name": "create-angel-mail",
+  "version": "0.1.0",
+  "description": "Start your own Angel Mail: copies the app, writes .env.local (or Docker's .env) with fresh secrets, and says what to do next.",
+  "type": "module",
+  "bin": {
+    "create-angel-mail": "index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/PirateKing44/Angel-Mail/blob/main/docs/REFERENCE.md#run-it-yourself",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PirateKing44/Angel-Mail.git",
+    "directory": "packages/create-angel-mail"
+  },
+  "keywords": [
+    "create",
+    "email",
+    "gmail",
+    "mcp",
+    "ai-agents",
+    "self-hosted"
+  ],
+  "bugs": "https://github.com/PirateKing44/Angel-Mail/issues",
+  "publishConfig": {
+    "access": "public"
+  }
+}

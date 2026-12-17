@@ -1,0 +1,7 @@
+# Security problems never go in a public issue: SECURITY.md says where to send them.
+# The public repository (M3.7), where outside reporters can reach it.
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/PirateKing44/Angel-Mail/security/advisories/new
+    about: Privately, through GitHub's vulnerability reporting (SECURITY.md). Please don't open a public issue.

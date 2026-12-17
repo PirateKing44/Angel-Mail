@@ -1,0 +1,5 @@
+{
+  "//": "The core without the private cloud package (lib/edition.ts): `npm run typecheck:core`, also run by test/edition.test.ts.",
+  "extends": "./tsconfig.json",
+  "exclude": ["node_modules", "desktop", "_local", "ops", "research", "cloud"]
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Angel Mail — Can't connect</title>
+<style>
+  :root { color-scheme: light dark; --bg: #fdfbf7; --card: #fff; --ink: #1d1d1f; --muted: #6e6e73; --line: #e5e2db; --accent: #004d2b; --accent-ink: #fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121412; --card: #1a1d1a; --ink: #f5f3ee; --muted: #9b9d99; --line: #2a2e2a; --accent: #2f8f5c; --accent-ink: #fff; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 14px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; -webkit-font-smoothing: antialiased; }
+  body { display: grid; place-items: center; padding: 36px 24px 28px; -webkit-app-region: drag; }
+  .card { width: 100%; max-width: 400px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px 26px 24px; text-align: center; box-shadow: 0 12px 32px rgba(0, 0, 0, .06); -webkit-app-region: no-drag; }
+  .icon { width: 44px; height: 44px; margin: 0 auto 14px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); display: grid; place-items: center; }
+  h1 { margin: 0 0 6px; font-size: 18px; font-weight: 600; letter-spacing: -.015em; }
+  p { margin: 0 0 18px; color: var(--muted); font-size: 13.5px; }
+  .url { display: inline-block; margin-bottom: 18px; padding: 4px 10px; border-radius: 6px; background: color-mix(in srgb, var(--line) 55%, transparent); font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); word-break: break-all; }
+  .actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  button { height: 36px; padding: 0 16px; border: 0; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 500; cursor: pointer; transition: opacity .15s ease; }
+  button:hover { opacity: .92; }
+  button.quiet { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  button.quiet:hover { background: color-mix(in srgb, var(--line) 45%, transparent); opacity: 1; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><line x1="2" y1="2" x2="22" y2="22"/>
+      </svg>
+    </div>
+    <h1>Can't reach Angel Mail</h1>
+    <p id="detail">Check your internet connection or make sure your server is running.</p>
+    <div class="url" id="server" hidden></div>
+    <div class="actions">
+      <button id="retry" type="button">Try again</button>
+      <button id="change" type="button" class="quiet" hidden>Change server…</button>
+    </div>
+  </div>
+<script>
+  const params = new URLSearchParams(location.search);
+  const url = params.get("url") || "";
+  const err = params.get("err") || "";
+  const canChange = params.get("change") === "1";
+  if (url) { const el = document.getElementById("server"); el.textContent = url; el.hidden = false; }
+  if (err) document.getElementById("detail").textContent = err;
+  if (canChange) document.getElementById("change").hidden = false;
+  document.getElementById("retry").addEventListener("click", () => window.sterlingDesktop?.app?.retry());
+  document.getElementById("change").addEventListener("click", () => window.sterlingDesktop?.app?.changeServer());
+  window.addEventListener("online", () => window.sterlingDesktop?.app?.retry());
+</script>
+</body>
+</html>

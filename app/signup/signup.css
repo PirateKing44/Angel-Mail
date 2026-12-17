@@ -1,0 +1,122 @@
+/* The page between the sign-up button and Google (app/signup). Its own file, on top of globals.css. */
+.signup {
+  height: 100%;
+  overflow-y: auto;
+  display: grid;
+}
+.signup-inner {
+  margin: auto;
+  padding: 32px 24px 48px;
+  display: grid;
+  grid-template-columns: 480px minmax(0, 380px);
+  gap: 24px 48px;
+  align-items: center;
+}
+.signup-head {
+  grid-column: 1 / -1;
+}
+.signup-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+}
+.signup-brand img {
+  border-radius: 8px;
+}
+.signup-head h1 {
+  margin: 0 0 6px;
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.signup-head p {
+  margin: 0;
+  font-size: 16px;
+  color: var(--muted);
+}
+.signup-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+.signup-steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+.signup-steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 40px;
+}
+.signup-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+.signup-steps strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 26px;
+}
+.signup-steps span {
+  color: var(--muted);
+}
+.signup-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 28px;
+}
+.signup-back {
+  color: var(--muted);
+  padding: 8px 0;
+}
+@media (max-width: 960px) {
+  .signup-inner {
+    grid-template-columns: minmax(0, 480px);
+    padding: 24px 20px 0;
+    margin: 0 auto;
+    gap: 20px;
+  }
+  .signup-head h1 {
+    font-size: 24px;
+  }
+  /* The button stays in reach while the steps scroll under it. */
+  .signup-actions {
+    position: sticky;
+    bottom: 0;
+    margin: 16px -20px 0;
+    padding: 12px 20px calc(8px + env(safe-area-inset-bottom));
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    flex-direction: column;
+    gap: 2px;
+  }
+  .signup-actions .btn {
+    align-self: stretch;
+    justify-content: center;
+  }
+}

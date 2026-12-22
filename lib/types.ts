@@ -71,6 +71,10 @@ export type Message = {
   from: Person;
   to: Person[];
   cc: Person[];
+  // Bcc is present only on messages whose mailbox has the header, such as sent mail.
+  // Reply-To is kept separately from From because it can name a different address.
+  bcc?: Person[];
+  replyTo?: Person[];
   subject: string;
   date: number;
   html: string; // tracking pixels already stripped

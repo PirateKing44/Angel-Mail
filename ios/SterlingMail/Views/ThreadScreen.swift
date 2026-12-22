@@ -300,24 +300,44 @@ struct MessageCard: View {
     var onCollapse: () -> Void
     var onRead: (ReadStatus) -> Void
     @State private var original = false
+    @State private var details = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Button(action: onCollapse) {
-                HStack(alignment: .top, spacing: 10) {
-                    Avatar(person: m.fromMe ? Person(name: "Me", email: m.from.email) : m.from, size: 36)
+            HStack(alignment: .top, spacing: 10) {
+                Avatar(person: m.fromMe ? Person(name: "Me", email: m.from.email) : m.from, size: 36)
+                Button {
+                    details.toggle()
+                } label: {
                     VStack(alignment: .leading, spacing: 2) {
                         HStack(spacing: 6) {
                             Text(m.fromMe ? "Me" : m.from.display).font(.subheadline.weight(.semibold)).lineLimit(1)
                             Spacer(minLength: 4)
                             Text(Fmt.message(m.date)).font(.caption).foregroundStyle(.secondary)
                         }
-                        Text("to \(recipients)").font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                        HStack(spacing: 4) {
+                            Text(recipients).lineLimit(1)
+                            Image(systemName: details ? "chevron.up" : "chevron.down")
+                        }
+                        .font(.caption).foregroundStyle(.secondary)
                     }
+                    .contentShape(Rectangle())
                 }
-                .contentShape(Rectangle())
+                .buttonStyle(.plain)
+                .accessibilityHint(details ? "Hide address details" : "Show address details")
+                Button(action: onCollapse) {
+                    Image(systemName: "minus")
+                        .font(.subheadline.weight(.medium))
+                        .frame(width: 40, height: 40)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Collapse message")
             }
-            .buttonStyle(.plain)
+
+            if details {
+                MessageDetails(m: m)
+            }
 
             if let invite = m.invite {
                 InviteCard(invite: invite, account: account)
@@ -355,8 +375,63 @@ struct MessageCard: View {
     }
 
     private var recipients: String {
-        let names = (m.to + m.cc).map { $0.email.lowercased() == m.from.email.lowercased() ? "me" : $0.first }
-        return names.isEmpty ? "—" : names.joined(separator: ", ")
+        let names = (m.to + m.cc).map { $0.email.lowercased() == account.lowercased() ? "me" : $0.first }
+        return names.isEmpty ? "Details" : "to " + names.joined(separator: ", ")
+    }
+}
+
+private struct MessageDetails: View {
+    let m: Message
+    @State private var copied: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            addressRow("From", m.from)
+            addressRows("Reply-To", m.replyTo ?? [])
+            addressRows("To", m.to)
+            addressRows("Cc", m.cc)
+            addressRows("Bcc", m.bcc ?? [])
+        }
+        .padding(10)
+        .background(Brand.cream.opacity(0.72), in: RoundedRectangle(cornerRadius: 12))
+        .task(id: copied) {
+            guard copied != nil else { return }
+            try? await Task.sleep(for: .seconds(2))
+            if !Task.isCancelled { copied = nil }
+        }
+    }
+
+    @ViewBuilder
+    private func addressRows(_ label: String, _ people: [Person]) -> some View {
+        ForEach(people.indices, id: \.self) { index in
+            addressRow(label, people[index])
+        }
+    }
+
+    private func addressRow(_ label: String, _ person: Person) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Text(label)
+                .font(.caption.weight(.medium))
+                .foregroundStyle(.secondary)
+                .frame(width: 54, alignment: .leading)
+            VStack(alignment: .leading, spacing: 1) {
+                if !person.name.isEmpty { Text(person.display).font(.subheadline) }
+                Text(person.email).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 4)
+            Button {
+                UIPasteboard.general.string = person.email
+                copied = person.email
+            } label: {
+                Image(systemName: copied == person.email ? "checkmark" : "doc.on.doc")
+                    .font(.caption.weight(.semibold))
+                    .frame(width: 40, height: 40)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(copied == person.email ? "Copied \(person.email)" : "Copy \(person.email)")
+        }
     }
 }
 

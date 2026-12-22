@@ -7,7 +7,7 @@ settings:
   base:
     CODE_SIGN_STYLE: Automatic
     MARKETING_VERSION: "2.0"
-    CURRENT_PROJECT_VERSION: "19"
+    CURRENT_PROJECT_VERSION: "21"
     SWIFT_VERSION: "5.0"
 targets:
   SterlingMail:

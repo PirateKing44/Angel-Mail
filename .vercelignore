@@ -1,3 +1,8 @@
+/_local/
+/ops/
+/research/
+/scripts/private/
+cli/url.txt
 desktop
 test
 # Only the repo's own docs/ folder: cloud/site/docs is angelmail.io/docs (the site project builds from this repo too).

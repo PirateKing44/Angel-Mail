@@ -235,13 +235,14 @@ function seed(): Store {
   const p = (name: string, email: string): Person => ({ name, email });
   const t = (id: string, msgs: DemoMsg[]): DemoThread => ({ id, messages: msgs });
   const jordan = p("Jordan Lee", "jordan@example.com");
+  const avery = p("Avery Chen", "avery@northwind.example");
   const threads: DemoThread[] = [
     t("t40", [meetingAsk()]),
     t("t12", [inviteMsg()]),
     t("t1", [msg("t1", 0, p("Priya Shah", "priya@northwind.example"), "Q4 planning call", `Hi ${FIRST},\n\nCan we move our planning call to Thursday at 2pm ET? I'd like to walk through the three priorities before the board meeting.\n\nThanks,\nPriya`, 0.4 * H, ["INBOX", "UNREAD", "IMPORTANT"])]),
     t("t2", [
-      msg("t2", 0, ME, "Proposal: operations retainer", `Hi Jordan,\n\nAttached is the proposal we discussed. Three phases, fixed monthly fee, first results in 30 days.\n\nBest,\n${FIRST}`, 26 * H, ["SENT"]),
-      msg("t2", 1, jordan, "Re: Proposal: operations retainer", `Thanks ${FIRST}, this looks right. Sharing with our COO today and will come back by Friday.`, 2 * H, ["INBOX", "UNREAD"]),
+      { ...msg("t2", 0, ME, "Proposal: operations retainer", `Hi Jordan,\n\nAttached is the proposal we discussed. Three phases, fixed monthly fee, first results in 30 days.\n\nBest,\n${FIRST}`, 26 * H, ["SENT"]), cc: [avery], bcc: [p("Sam Diaz", "sam@example.com")] },
+      { ...msg("t2", 1, jordan, "Re: Proposal: operations retainer", `Thanks ${FIRST}, this looks right. Sharing with our COO today and will come back by Friday.`, 2 * H, ["INBOX", "UNREAD"]), cc: [avery] },
     ]),
     t("t3", [msg("t3", 0, p("Stripe", "receipts@stripe.example"), "Your receipt #2114-9102", "Payment of $500.00 received for Strategy session. Thank you for your business.", 5 * H, ["INBOX"])]),
     t("t4", [msg("t4", 0, p("Marcus Webb", "marcus@harborgroup.example"), `Intro: Marcus <> ${FIRST}`, `${FIRST}, meet Marcus. Marcus runs operations at Harbor Group and is looking at how AI fits into their intake process. I'll let you two take it from here.`, 7 * H, ["INBOX", "UNREAD"])]),
@@ -632,6 +633,7 @@ export class DemoProvider implements MailProvider {
       from: ME,
       to: p.to,
       cc: p.cc,
+      bcc: p.bcc,
       subject: p.subject,
       date: Date.now(),
       html: kept.html,

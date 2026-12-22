@@ -383,6 +383,8 @@ export class GmailProvider implements MailProvider {
           from: parsePerson(header(m, "From")),
           to: parsePeople(header(m, "To")),
           cc: parsePeople(header(m, "Cc")),
+          bcc: parsePeople(header(m, "Bcc")),
+          replyTo: parsePeople(header(m, "Reply-To")),
           subject: header(m, "Subject"),
           date: Number(m.internalDate || 0),
           html: stripPixels(html),

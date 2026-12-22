@@ -77,6 +77,15 @@ test("the folder passes the directories' file rules", () => {
   }
 });
 
+test("the public plugin source keeps a read-only full-history secret scan", () => {
+  const workflow = readFileSync(join(ROOT, ".github", "workflows", "ci.yml"), "utf8");
+  assert.match(workflow, /^permissions:\n  contents: read$/m);
+  assert.match(workflow, /fetch-depth: 0/);
+  assert.match(workflow, /gitleaks_8\.30\.1_linux_x64\.tar\.gz/);
+  assert.match(workflow, /gitleaks" git \. --redact --no-banner --log-opts=--all/);
+  assert.doesNotMatch(workflow, /permissions:\n(?:\s+\S+: write\n?)+/m);
+});
+
 // Claude's directory refuses, from an organization it hasn't verified, every file that isn't Markdown,
 // text, JSON, YAML or a PNG, JPEG, GIF, WebP or ICO image (an SVG logo got 1.0.0 refused on
 // 2026-11-16), and anything starting with #!. Icons and logos are the one PNG, named in each manifest.

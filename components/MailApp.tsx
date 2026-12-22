@@ -52,6 +52,7 @@ import { SHRED_HOLD_MS, deletedText, shredWarning } from "@/lib/forever.ts";
 import { EmptyFolderBar, ForeverConfirm } from "./ForeverConfirm.tsx";
 import { SearchScopeBar } from "./SearchScopeBar.tsx";
 import { scopeChoices, scopeOf, searchHint, searchParams, searchTitle, type SearchScope } from "@/lib/searchscope.ts";
+import { rememberSearch } from "@/lib/searchhistory.ts";
 
 type Account = { email: string; name: string; primary: boolean };
 type Session = { signedIn: boolean; demo: boolean; setup?: boolean; access?: { ok: boolean; message?: string; next?: string }; signUp?: { inviteOnly: boolean; guide?: boolean }; me?: Person; accounts?: Account[]; publicDemo?: PublicDemoInfo; notice?: Notice };
@@ -79,15 +80,6 @@ const GO_FOLDER: Partial<Record<CommandId, Folder>> = {
 function isTyping(el: EventTarget | null): boolean {
   const t = el as HTMLElement | null;
   return !!t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
-}
-
-// The last searches, shown under the search box. Kept in this browser only.
-function savedSearches(): string[] {
-  try {
-    return JSON.parse(localStorage.getItem("sm_searches") || "[]").filter((x: unknown) => typeof x === "string");
-  } catch {
-    return [];
-  }
 }
 
 function escapeHtml(s: string) {
@@ -121,6 +113,7 @@ export function MailApp() {
   const [loading, setLoading] = useState(false);
   const [listError, setListError] = useState<string | null>(null);
   const [thread, setThread] = useState<Thread | null>(null);
+  const [messageContact, setMessageContact] = useState<Person | null>(null);
   const [threadStatus, setThreadStatus] = useState<Record<string, ReadStatus>>({});
   const [compose, setCompose] = useState<ComposeState | null>(null);
   // Bumped when one composer is replaced by another (a bubble's "New email"), so it starts fresh.
@@ -237,7 +230,32 @@ export function MailApp() {
   const heldShred = useRef<HeldSend | null>(null);
   const searchInput = useRef<HTMLInputElement>(null);
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
-  useEffect(() => setRecentSearches(savedSearches()), []);
+  // Search text can reveal personal information. Old versions saved it in a browser-wide key, so
+  // discard that legacy data and keep new suggestions in this mounted app only.
+  useEffect(() => {
+    try {
+      localStorage.removeItem("sm_searches");
+    } catch {}
+  }, []);
+  useEffect(() => {
+    const clearQueries = () => {
+      setRecentSearches([]);
+      setSearchDraft(null);
+      setSearch("");
+    };
+    const onSignOut = (event: StorageEvent) => {
+      if (event.key === "sm_signed_out") clearQueries();
+    };
+    const onRestore = (event: PageTransitionEvent) => {
+      if (event.persisted) clearQueries();
+    };
+    window.addEventListener("storage", onSignOut);
+    window.addEventListener("pageshow", onRestore);
+    return () => {
+      window.removeEventListener("storage", onSignOut);
+      window.removeEventListener("pageshow", onRestore);
+    };
+  }, []);
   // In the Mac app with Claude Code: draft what was tapped on the iPhone or in a browser (Draft for me).
   // A file dropped on the window while nothing is being written must not replace the app with the
   // file (browsers and the Mac app would open it); the composer attaches drops while it's open.
@@ -484,6 +502,8 @@ export function MailApp() {
     setThreads([]);
     threadCache.current.clear();
     setSearch("");
+    setRecentSearches([]);
+    setSearchDraft(null);
     setFolder("inbox");
     setCompose(null);
     closeOverlay();
@@ -914,6 +934,7 @@ export function MailApp() {
       // On a phone, opening a conversation adds a history step, so swiping from the left edge (or
       // the browser's back) returns to the list as on iPhone.
       if (phone() && history.state?.sm !== "thread") history.pushState({ sm: "thread" }, "");
+      setMessageContact(null);
       setView("thread");
       // One opened or fetched ahead before shows at once and refreshes underneath.
       const seen = threadCache.current.get(t.id);
@@ -1397,11 +1418,7 @@ export function MailApp() {
     setThread(null);
     setSearchIn(scope);
     setSearch(query);
-    const next = [query, ...recentSearches.filter((x) => x !== query)].slice(0, 8);
-    setRecentSearches(next);
-    try {
-      localStorage.setItem("sm_searches", JSON.stringify(next));
-    } catch {}
+    setRecentSearches((recent) => rememberSearch(recent, query));
   };
 
   // Adds a search operator from the tips panel to whatever is being typed.
@@ -1600,7 +1617,13 @@ export function MailApp() {
         window.open(starRepo.url, "_blank", "noopener,noreferrer");
         return starNow();
       case "signOut":
-        return void api("/api/auth/logout", { method: "POST" }).then(() => location.reload());
+        return void api("/api/auth/logout", { method: "POST" }).then(() => {
+          // Notify other open windows without writing any search or account data.
+          try {
+            localStorage.setItem("sm_signed_out", String(Date.now()));
+          } catch {}
+          location.reload();
+        });
       case "openAttachment": {
         // ⌘O: the newest message's first file.
         const withFiles = view === "thread" ? [...(thread?.messages || [])].reverse().find((m) => m.attachments.length) : undefined;
@@ -1652,6 +1675,8 @@ export function MailApp() {
         return setPalette(true);
       }
       if (isTyping(e.target)) return;
+      // Native activation of a message control must not also trigger Reply all.
+      if ((k === "enter" || e.key === " ") && e.target instanceof Element && e.target.closest(".message button, button.message")) return;
       if (e.metaKey || e.ctrlKey) {
         const n = k.match(/^mod\+([1-9])$/);
         if (n) {
@@ -1750,7 +1775,8 @@ export function MailApp() {
     const msgs = thread.messages;
     const real = msgs.filter((m) => !m.reminderNote);
     const theirs = [...real].reverse().find((m) => !m.fromMe);
-    person = theirs ? theirs.from : real[real.length - 1]?.to.find((p) => !isMine(p)) || null;
+    // Keep the last preview visible so the pointer can travel to its links.
+    person = messageContact ?? theirs?.from ?? real.at(-1)?.to.find((p) => !isMine(p)) ?? null;
   } else if (view === "list" && threads[cursor]) {
     person = threads[cursor].participants.find((p) => !isMine(p)) || null;
   }
@@ -2027,6 +2053,8 @@ export function MailApp() {
           <ThreadView
             thread={thread}
             status={threadStatus}
+            onContact={setMessageContact}
+            onNotice={say}
             loading={true}
             onBack={backToList}
             onAction={(a) => run(a)}
@@ -2124,6 +2152,7 @@ export function MailApp() {
           item={focusOrder(inboxProposals).find((x) => x.item.id === propFocus)?.item || focusOrder(inboxProposals)[0]?.item}
           onOpenThread={async (id) => {
             openedRef.current = id;
+            setMessageContact(null);
             setView("thread");
             setThread(null);
             setThreadStatus({});

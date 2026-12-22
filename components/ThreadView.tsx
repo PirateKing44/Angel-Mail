@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { Attachment, Message, Person, ReadStatus, ReminderInfo, Thread } from "@/lib/types.ts";
+import { addressGroups, publicRecipients } from "@/lib/messagepeople.ts";
+import { copyText } from "./clipboard.ts";
 import { AttachmentCards } from "./Attachments.tsx";
 import { ReadBadge } from "./ReadBadge.tsx";
 import { listDate, name } from "./format.ts";
@@ -9,7 +11,12 @@ import { Icon } from "./icons.tsx";
 import { reminderTitle } from "./ThreadList.tsx";
 import { addMinutes, findMeetingTime, whenLabel } from "@/lib/meeting.ts";
 
-type Props = {
+type PeopleActions = {
+  onContact: (person: Person) => void;
+  onNotice: (message: string) => void;
+};
+
+type Props = PeopleActions & {
   thread: Thread | null;
   status: Record<string, ReadStatus>;
   loading: boolean;
@@ -28,7 +35,7 @@ type Files = { onOpen: (items: Attachment[], index: number) => void; onDownload:
 
 type CalendarCtx = { me: string; isPrimary: boolean; desktopApp: boolean };
 
-export function ThreadView({ thread, status, loading, onBack, onAction, calendar, reminder, onCancelReminder, onAttachment, onDownload, trashFolder, spam }: Props) {
+export function ThreadView({ thread, onContact, onNotice, status, loading, onBack, onAction, calendar, reminder, onCancelReminder, onAttachment, onDownload, trashFolder, spam }: Props) {
   const files: Files = { onOpen: onAttachment, onDownload };
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   useEffect(() => {
@@ -94,10 +101,18 @@ export function ThreadView({ thread, status, loading, onBack, onAction, calendar
               <span className="date">{listDate(m.date)}</span>
             </div>
           ) : expanded.has(m.id) ? (
-            <MessageCard key={m.id} m={m} status={status[m.id]} calendar={calendar} files={files} onCollapse={() => setExpanded((s) => (s.delete(m.id), new Set(s)))} />
+            <MessageCard
+              key={m.id} m={m} status={status[m.id]} calendar={calendar} files={files}
+              onContact={onContact} onNotice={onNotice}
+              onCollapse={() => setExpanded((s) => {
+                const next = new Set(s);
+                next.delete(m.id);
+                return next;
+              })}
+            />
           ) : (
             <button key={m.id} className="message collapsed" onClick={() => setExpanded((s) => new Set(s).add(m.id))}>
-              <span className="from">
+              <span className="from" onMouseEnter={() => onContact(m.from)}>
                 <Avatar person={m.from} me={m.fromMe} size={22} />
                 {m.fromMe ? "Me" : name(m.from)}
                 {m.fromMe && status[m.id] && <ReadBadge status={status[m.id]} />}
@@ -212,18 +227,82 @@ function ReminderRow({ thread, reminder, onChange, onCancel }: { thread: Thread;
   );
 }
 
-function MessageCard({ m, status, calendar, files, onCollapse }: { m: Message; status?: ReadStatus; calendar: CalendarCtx; files: Files; onCollapse: () => void }) {
+function MessageAddresses({ m, onContact, onNotice }: PeopleActions & { m: Message }) {
+  const recipients = publicRecipients(m);
+  const fields = m.to.length && m.cc.length ? "To and Cc" : m.to.length ? "To" : "Cc";
+  async function copy(text: string, success: string) {
+    onNotice((await copyText(text)) ? success : "Couldn't copy. Select the address and copy it manually.");
+  }
+  return (
+    <div className="message-addresses">
+      <dl>
+        {addressGroups(m).map(([label, people]) => (
+          <div className="address-group" key={label}>
+            <dt>{label}</dt>
+            <dd>
+              {people.map((p, i) => (
+                <div className="address-row" key={i}>
+                  <span className="address-text" onMouseEnter={() => onContact(p)}>
+                    {p.name && p.name !== p.email && <bdi>{p.name}</bdi>}
+                    <bdi className="address-email">{p.email}</bdi>
+                  </span>
+                  {p.email && (
+                    <button
+                      className="icon-btn" title={`Copy ${p.email}`} aria-label={`Copy ${p.email}`}
+                      onFocus={() => onContact(p)} onClick={() => copy(p.email, `Copied ${p.email}`)}
+                    >
+                      <Icon name="copy" size={15} />
+                    </button>
+                  )}
+                </div>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {recipients.length > 1 && (
+        <button className="link-btn copy-recipients" onClick={() => copy(recipients.join(", "), `Copied ${recipients.length} addresses`)}>
+          <Icon name="copy" size={13} /> Copy {fields} addresses
+        </button>
+      )}
+    </div>
+  );
+}
+
+function MessageCard({ m, status, calendar, files, onCollapse, onContact, onNotice }: PeopleActions & { m: Message; status?: ReadStatus; calendar: CalendarCtx; files: Files; onCollapse: () => void }) {
   const [original, setOriginal] = useState(false);
+  const [details, setDetails] = useState(false);
+  const recipients = [...m.to, ...m.cc];
   return (
     <div className="message open">
-      <div className="message-head" onClick={onCollapse}>
-        <Avatar person={m.from} me={m.fromMe} size={36} />
-        <span className="message-who">
-          <span className="from">{m.fromMe ? "Me" : name(m.from)}</span>
-          <span className="message-to">to {[...m.to, ...m.cc].map((p) => (p.email === m.from.email ? "me" : name(p).split(/\s+/)[0])).join(", ") || "—"}</span>
-        </span>
+      <div className="message-head">
+        <button className="message-summary" aria-expanded={details} onClick={() => setDetails(!details)}
+          title={details ? "Hide address details" : "Show address details"}>
+          <Avatar person={m.from} me={m.fromMe} size={36} />
+          <span className="message-who">
+            <span className="message-sender" onMouseEnter={() => onContact(m.from)}>{m.fromMe ? "Me" : name(m.from)}</span>
+            <span className="message-to">
+              <span className="message-names">
+                {recipients.length ? "to " : "Details"}
+                {recipients.map((p, i) => (
+                  <span key={i}>
+                    {i > 0 && ", "}
+                    <bdi onMouseEnter={() => onContact(p)}>
+                      {p.email.toLowerCase() === calendar.me.toLowerCase() ? "me" : name(p).split(/\s+/)[0]}
+                    </bdi>
+                  </span>
+                ))}
+              </span>
+              <Icon name={details ? "up" : "down"} size={13} />
+            </span>
+          </span>
+        </button>
         <span className="date">{new Date(m.date).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</span>
+        <button className="icon-btn message-collapse" title="Collapse message" aria-label="Collapse message" onClick={onCollapse}>
+          <Icon name="minus" />
+        </button>
       </div>
+      {details && <MessageAddresses m={m} onContact={onContact} onNotice={onNotice} />}
       {/* The files come first, under who sent it, so a long email doesn't hide them at the bottom. */}
       {m.attachments.length > 0 && <AttachmentCards items={m.attachments} top onOpen={(i) => files.onOpen(m.attachments, i)} onDownload={files.onDownload} />}
       {m.invite ? (

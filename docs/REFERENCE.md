@@ -16,6 +16,7 @@ A fast, keyboard-first Gmail client for people who work with AI agents: snippets
 | Drafts | `D`, or `G` then `D`. Closing a message with `Esc` saves it as a Gmail draft. |
 | Every shortcut | `!` or `?` opens the shortcut sheet. `⌘K` opens the command palette. |
 | Move around | `J` / `K` next and previous, `Enter` open, `Esc` back, `/` search (Gmail search syntax works; it looks in the folder you're in, and the **Search in** chips, or Tab, widen it to Inbox, Done, Sent, Spam, Trash or Everywhere). |
+| Message addresses | Click or tap the sender or recipient line to see names and addresses for From, Reply-To, To, Cc and Bcc when present on your copy. Use the copy icon beside an address. On the web and Mac you can also copy To and Cc together. Hover a name or focus its copy button to see that person's mail and links in the right panel. The minus button collapses the message. |
 | Write | `C` compose, `R` reply, `Enter` reply all (in a thread), `F` forward, `⌘Enter` send, `⌘⇧,` discard. |
 | Triage | `S` star, `U` read or unread, `#` trash, `⌘⇧1` spam (in Spam: not spam, back to the Inbox). |
 | Shred and Delete forever | `⌘⌫` (or **Shred** under a conversation) deletes it from Gmail for good, skipping Trash, after you confirm; for 5 seconds `Z` takes it back. In Trash and Spam the same key is **Delete forever**, and a bar over the list empties the folder (type `delete`). Angel Mail also forgets its own records of a shredded conversation. Agents can't do any of this. |

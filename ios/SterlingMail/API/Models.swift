@@ -210,6 +210,8 @@ struct Message: Codable, Hashable, Identifiable {
     var from: Person
     var to: [Person]
     var cc: [Person]
+    var bcc: [Person]?
+    var replyTo: [Person]?
     var subject: String
     var date: Double
     var html: String

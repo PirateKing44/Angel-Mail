@@ -2,6 +2,8 @@
 // instead of a word: row actions, the conversation header, the top bar and the rail.
 
 const paths = {
+  copy: "M6 6h7.5v8H6zM3 10H2.5V2H10v1.5",
+  minus: "M3 8h10",
   check: "M3.5 8.5l3 3 6-7",
   bolt: "M9 1.5L3.5 9H8l-1 5.5L12.5 7H8z",
   star: "M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z",

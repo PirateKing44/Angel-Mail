@@ -34,6 +34,25 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: "1"
 
+  # Runtime code and the packaged desktop app both bring dependencies to users.
+  # Keep this separate from verify so an advisory has a direct, readable failure.
+  dependencies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            desktop/package-lock.json
+      - name: Audit the server runtime graph
+        run: npm audit --omit=dev --audit-level=high
+      - name: Audit the packaged desktop graph
+        run: node scripts/audit-desktop.mjs
+
   # The database on a real Postgres 17 (test/postgres.test.ts, and an edition's own where there is one; skipped in
   # `verify`, where PG_TEST_URL is unset): migrations, row-level security under docs/REFERENCE.md's role,
   # concurrent claims, sealed columns, and backups with pg_dump / pg_restore. The runner's own client

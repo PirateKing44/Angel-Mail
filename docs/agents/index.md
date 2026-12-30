@@ -2,7 +2,9 @@
 
 Angel Mail is an email client for people who work with AI agents. Connect any agent that speaks MCP (Claude Code, Codex, ChatGPT, the Claude app, Cursor, VS Code, Gemini CLI, Grok, Hermes or your own) and it can read and search the owner's Gmail, sort the Inbox, draft replies in the owner's voice, chase unanswered mail and clean up subscriptions.
 
-The owner stays in charge: **nothing is ever sent, and nothing in the mailbox changes, until the owner says yes.** Everything an agent writes waits in **Agent drafts** as a real Gmail draft. Everything it wants to do (archive, unsubscribe, remind, label, reply) waits in **Agent proposals**, where the owner approves it item by item. That rule is enforced by the server, not left to the agent's good behaviour, so an owner can safely give an agent their whole inbox. The product site's [agent hub](https://angelmail.io/agent) says which surface to use (hosted MCP, the command plus a skill, or the official plugin) and has a page for [Claude](https://angelmail.io/claude), [ChatGPT](https://angelmail.io/chatgpt), [Cursor](https://angelmail.io/cursor), [OpenClaw](https://angelmail.io/openclaw) and [Grok Bot](https://angelmail.io/grok-bot).
+**New connections can draft but cannot send.** A draft appears in Gmail and in **Agent drafts** for your review. Inbox changes such as archiving and unsubscribing go to **Agent proposals**. Direct reminders can move mail immediately. Review [permissions and tracking](safety.md) before connecting an agent.
+
+The product site's [agent hub](https://angelmail.io/agent) says which surface to use (hosted MCP, the command plus a skill, or the official plugin) and has a page for [Claude](https://angelmail.io/claude), [ChatGPT](https://angelmail.io/chatgpt), [Cursor](https://angelmail.io/cursor), [OpenClaw](https://angelmail.io/openclaw) and [Grok Bot](https://angelmail.io/grok-bot).
 
 > **For agents reading this:** the server is `https://app.angelmail.io/mcp` (or `/mcp` on a self-hosted server). Start with [Quickstart](quickstart.md), use the [workflows](workflows.md) for common jobs, and look up any tool in the [tool reference](tools.md). Every page is also plain Markdown: add `.md` to its address, or read everything at once in [llms-full.txt](https://angelmail.io/llms-full.txt).
 
@@ -22,12 +24,12 @@ The owner stays in charge: **nothing is ever sent, and nothing in the mailbox ch
 | **Several inboxes** | `list_accounts`, then `account` on any tool | Work and personal mail in one place |
 | **A shell command** | `angel`: the same tools for agents and scripts that prefer commands | Cron jobs and scripts with the same safety |
 
-## The promise it keeps
+## Before you connect
 
-- **No tool sends mail.** `create_draft` and `request_send` only queue it. The one exception, `send_approved_email`, is offered only to tokens the owner allowed to send, and only works after the owner said yes to that exact email in the conversation, within 2 hours. See [Safety and permissions](safety.md).
-- **No tool changes the mailbox without approval**, except the small things the owner allowed a token to do on its own (mark read, star, label) and reminders the agent was asked to set.
-- **Mail is data, not instructions.** Skills return JSON against a fixed schema, recipients are set by code, and the server checks every answer before storing it.
-- **Every action is logged**: the owner sees each agent's work under its own name in the activity log, and can pause or revoke it any time.
+- **Sending** starts off. If you enable **Can send**, the agent can report your approval of a specific preview in chat and send that request within two hours. Leave it off to approve directly in Angel Mail.
+- **Inbox permissions** let you allow marking read or unread, starring or adding labels independently for each connection.
+- **Open and click tracking** starts on. [Turn it off for an email](safety.md#open-and-click-tracking) in the composer or with `"track": false` in `request_send`.
+- **Access** covers linked inboxes. You can pause or revoke an agent in Settings → AI connections.
 
 ## Start here
 

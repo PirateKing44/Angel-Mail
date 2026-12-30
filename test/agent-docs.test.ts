@@ -80,6 +80,17 @@ test("every tool is in exactly one group and says what it changes", () => {
 
 // ---------- the pages ----------
 
+test("the permissions table covers each default tool once and excludes optional sending", () => {
+  const optional = new Set(build.sourceTools().needsSend);
+  const defaults = tools.map((t) => t.name).filter((name) => !optional.has(name));
+  const safety = page("safety.md");
+  const rows = safety.split("## What a new connection can do")[1].split("## ")[0];
+  const listed = [...rows.matchAll(/^\| (`[^|]+) \|/gm)].flatMap((row) => [...row[1].matchAll(/`(\w+)`/g)].map((m) => m[1]));
+  assert.deepEqual(listed.sort(), defaults.sort());
+  assert.ok(rows.includes(`covers ${tools.length} tools`));
+  assert.ok(rows.includes(`default token sees ${defaults.length} `));
+});
+
 test("the generated parts and the site are up to date (npm run docs:agents)", () => {
   assert.deepEqual(build.stale(), []);
 });

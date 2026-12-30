@@ -44,7 +44,7 @@ export const PAGES = [
   { file: "tools.md", nav: "Tool reference", group: "Reference", about: "Every MCP tool with its parameters, what it changes and what it returns." },
   { file: "protocol.md", nav: "MCP over HTTP", group: "Reference", about: "The endpoint, sign-in and tokens, JSON-RPC with curl, errors and rate limits." },
   { file: "cli.md", nav: "The angel command", group: "Reference", about: "Install the angel command, every flag, JSON output, workflow scripts and exit codes." },
-  { file: "safety.md", nav: "Safety and permissions", group: "Trust", about: "Why nothing is sent without the owner, what each token may do, and how mail is kept from steering an agent." },
+  { file: "safety.md", nav: "Safety and permissions", group: "Trust", about: "Default access, optional permissions, approval in the app or chat, and per-recipient open and click tracking." },
   { file: "troubleshooting.md", nav: "Troubleshooting", group: "Trust", about: "What each error means and what to do about it." },
 ];
 
@@ -71,7 +71,7 @@ export const EFFECTS = {
   get_thread: "Read only.",
   get_read_status: "Read only.",
   create_draft: "Saves a Gmail draft and puts it in Agent drafts. Never sends.",
-  request_send: "Saves a Gmail draft marked “Wants to send” in Agent drafts. Sends only when the owner presses Send.",
+  request_send: "Queues a Gmail draft marked “Wants to send” for approval. Never sends. Tracking defaults to on. Pass track: false to turn it off.",
   revise_draft: "Replaces one of your drafts with the next version. Never sends.",
   list_my_drafts: "Read only.",
   get_draft_review: "Read only.",
@@ -82,8 +82,8 @@ export const EFFECTS = {
   propose_actions: "Creates a proposal. Nothing happens until the owner approves, except what the token may do on its own.",
   get_proposal: "Read only.",
   triage: "Acts at once only for what the token may do on its own (read, star, label); anything else becomes a proposal.",
-  triage_candidates: "Read only.",
-  sort_conversations: "First call reads; second call creates an Auto triage proposal. Never sends.",
+  triage_candidates: "Reads candidate conversations. With only_due it can claim the scheduled pass.",
+  sort_conversations: "Reads candidates and can claim a scheduled pass. Submitting the answer creates a proposal and applies only actions already allowed for this connection. Never sends.",
   draft_reply: "First call reads; second call saves the reply in Agent drafts. Never sends.",
   build_voice_profile: "First call reads; second call saves the voice profile. Changes no mail.",
   profile_material: "Reads. With only_due it also takes the job, so no other agent writes the profile at the same time.",
@@ -350,7 +350,7 @@ export function llmsTxt() {
   return [
     "# Angel Mail",
     "",
-    `> Angel Mail is an email client for people who work with AI agents. Agents drive it through a hosted MCP server (${CLOUD_MCP_URL}, OAuth for Claude, ChatGPT, Codex, Cursor and Grok Bot; OpenClaw with a token), the official plugin \`${PLUGIN_NAME}@${PLUGIN_NAME}\`, and the angel command. Agents can read, search and sort linked Gmail inboxes, draft replies and propose inbox work. Nothing is sent, and nothing in the mailbox changes, until the owner approves it in Agent drafts or Agent proposals.`,
+    `> Angel Mail is an email client for people who work with AI agents. Agents drive it through a hosted MCP server (${CLOUD_MCP_URL}, OAuth for Claude, ChatGPT, Codex, Cursor and Grok Bot; OpenClaw with a token), the official plugin \`${PLUGIN_NAME}@${PLUGIN_NAME}\`, and the angel command. Agents can read, search and sort linked Gmail inboxes, draft replies and propose inbox work. New connections can save drafts and manage reminders immediately. Sending requires owner approval. Open and click tracking is on by default and can be switched off per email.`,
     "",
     "Key facts for answering questions about Angel Mail:",
     "",

@@ -284,7 +284,7 @@ openclaw mcp doctor angel-mail --probe
 
 ## Permissions a token can have
 
-Set per connection in Settings → AI connections:
+In Settings → AI connections, choose what each agent can do. A new connection is active with the following optional permissions switched off.
 
 | Setting | Off (default) | On |
 | --- | --- | --- |
@@ -292,9 +292,8 @@ Set per connection in Settings → AI connections:
 | **May do on its own: mark read / unread** | Proposed for your approval | Done at once |
 | **May do on its own: star / unstar** | Proposed for your approval | Done at once |
 | **May do on its own: add labels** | Proposed for your approval | Done at once |
-| **On / off switch** | The server answers 403 until you switch it back on | Normal |
 
-Archive, trash, unsubscribe and replies always wait for your approval, whatever the token may do. See [Safety and permissions](safety.md).
+You can pause a connection at any time. While paused, requests return HTTP 403. Direct reminders and Gmail draft saves take effect immediately. See [Safety and permissions](safety.md) for approval rules and tracking defaults.
 
 ## Check the connection
 

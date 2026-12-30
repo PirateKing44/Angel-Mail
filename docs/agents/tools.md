@@ -2,6 +2,8 @@
 
 Every tool Angel Mail's MCP server offers, with its parameters. Descriptions are the ones the server sends in `tools/list`, where "the owner" is replaced by the owner's name. Every tool takes `account` where it works in one inbox: leave it out for the primary inbox, or pass an address from `list_accounts`.
 
+A new token sees 28 tools. Enabling **Can send** adds the 29th, `send_approved_email`. See [Safety and permissions](safety.md) for which changes happen immediately, how approval works and how to turn off open and click tracking.
+
 Results are JSON objects (`structuredContent`, and the same as text). Items an agent writes or proposes carry a `review_url` for the owner, and a `note` that says what to tell them.
 
 <!-- generated:tools -->
@@ -82,7 +84,7 @@ Write an email for the owner. It goes to their Angel Mail review queue (Agent dr
 
 Ask the owner to send an email. This does NOT send: it goes to their Angel Mail review queue (Agent drafts) marked "Wants to send", as a Gmail draft they can edit, and goes out only when they press Send there. Prefer request_send when you think it is ready to go; create_draft when it needs the owner's touch. Pass draft_id to ask for one of your own drafts (it stays the same queue item) or one the owner wrote (a copy is queued; their draft is never changed), or the same fields as create_draft. Another agent's draft is refused. Returns review_id and review_url (approval_url is the same link). Read status tracking is on unless track is false.
 
-**What it changes:** Saves a Gmail draft marked “Wants to send” in Agent drafts. Sends only when the owner presses Send.
+**What it changes:** Queues a Gmail draft marked “Wants to send” for approval. Never sends. Tracking defaults to on. Pass track: false to turn it off.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -246,7 +248,7 @@ Act on conversations: done (archive), undone (back to inbox), star, unstar, read
 
 For a scheduled inbox pass (Auto triage in Angel Mail): the new, unhandled Inbox conversations since the inbox's last pass, each with sender, subject and the latest message from someone else, plus notes on what the owner did with earlier proposals (what they approved, turned down or changed) and how they edit drafted replies. Decide per email and send one propose_actions batch with auto_run: true (done, unsubscribe where unsubscribable, reply with body, remind with when, star, label; each with a one-line reason). Leave out mail that needs nothing.
 
-**What it changes:** Read only.
+**What it changes:** Reads candidate conversations. With only_due it can claim the scheduled pass.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -261,7 +263,7 @@ Angel Mail's own AI jobs for an agent to run: the material and instructions come
 
 Angel Mail's triage skill for you to run (the pass auto triage makes over new mail), with its own steps and schema. First call with account: the new, unhandled Inbox conversations as the skill's material (instructions, the emails and what the owner did with earlier proposals, the JSON schema, the prompt version, a ticket). Decide per email exactly as the instructions say, then call again with answer (the JSON object) and the ticket: Angel Mail checks it (only these conversations, one item each, unsubscribe only where offered) and puts it in the owner's Agent proposals as an Auto triage batch. Nothing happens until they approve; nothing is ever sent. With only_due: true the first call returns nothing unless the owner set this inbox to be triaged by an agent and it is due, and takes the inbox so no other agent sorts it at the same time.
 
-**What it changes:** First call reads; second call creates an Auto triage proposal. Never sends.
+**What it changes:** Reads candidates and can claim a scheduled pass. Submitting the answer creates a proposal and applies only actions already allowed for this connection. Never sends.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
